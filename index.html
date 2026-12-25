@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Cat Fight</title>
+<meta name="claude:search" content="Cat Fight, a 3D arena brawler game in the style of a platform fighter, starring five chunky cartoon cats. Pick a cat, a stage and rivals, raise their damage and knock them off the edge. Has an arcade ladder with a vacuum cleaner boss, quick battles and online play. Works on phones, computers and VR headsets.">
+<meta name="description" content="Five cats, five toy-box arenas and one evil vacuum cleaner. A VR brawler for Meta Quest that also plays on phones and computers.">
+<style>
+@font-face{font-family:"Titan One";src:url(fonts/titan-one.woff2) format("woff2");font-display:block}
+@font-face{font-family:Nunito;font-weight:200 1000;src:url(fonts/nunito.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#2a1430;--paper:#fff6e0;--ginger:#f58a2c;--me:#f58a2c}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#16414c}
+body{font:700 16px/1.35 Nunito,"Trebuchet MS",sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;font:28px "Titan One",sans-serif;color:var(--paper);text-align:center;padding:30px;background:#16414c}
+#menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:flex-end;padding:max(18px,env(safe-area-inset-top)) max(5vw,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(5vw,env(safe-area-inset-left));pointer-events:none}
+.card{pointer-events:auto;touch-action:pan-y;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;width:min(430px,100%);max-height:100%;background:var(--paper);border:4px solid var(--ink);border-radius:28px;padding:22px 22px 24px;display:grid;grid-auto-rows:max-content;grid-template-columns:minmax(0,1fr);gap:12px;text-align:center}
+.card h1,.card h2{font:400 32px/1.02 "Titan One",sans-serif;margin:0;text-wrap:balance}.card p{margin:0;text-wrap:pretty}.card .sub{margin-top:-6px}.card .small{font-size:14px;line-height:1.35}
+.scr-home .card{background:none;border:0;padding:0 10px 10px;overflow:visible}.card .logo{font-size:clamp(66px,11vw,104px);line-height:.84;color:var(--ginger);-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;filter:drop-shadow(0 7px 0 var(--ink));margin:0 0 6px}.card .btn.main{position:sticky;bottom:3px;z-index:2}.card>.main:not(:active){box-shadow:0 5px 0 var(--ink),0 26px 0 4px var(--paper)}.scr-home .card>.main:not(:active){box-shadow:0 5px 0 var(--ink)}.scr-home p{margin-top:4px!important;color:var(--paper);font-size:18px;text-shadow:0 2px 6px #08202a,0 0 3px #08202a}
+.btn,.chip{position:relative;border:3px solid var(--ink);background:#ffe1a8;border-radius:16px;box-shadow:0 5px 0 var(--ink);min-height:48px;padding:6px 12px;font:400 19px/1.1 "Titan One",sans-serif;margin-bottom:5px}
+.btn.main{background:var(--ginger);font-size:25px;min-height:62px}.btn:active,.chip:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}.btn:disabled,.chip:disabled{opacity:.42}.btn:focus-visible,.chip:focus-visible{outline:4px solid #3f8fe8;outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}.chip{font-size:15px;min-height:46px;padding:5px 4px;background:#fffaf0}.chip[aria-pressed=true]{background:var(--c,var(--ginger));color:#fff}.lab{text-align:left;font-weight:800;margin-bottom:-6px;color:#6d4a70}
+.cats .chip{padding-bottom:12px}.cats .chip::after{content:"";position:absolute;left:8px;right:8px;bottom:5px;height:5px;border-radius:3px;background:var(--c)}.cats .chip[aria-pressed=true]::after{background:#fff}
+.bars{display:grid;grid-template-columns:64px 1fr;gap:6px 12px;align-items:center;text-align:left}.bars i{height:13px;border-radius:7px;background:linear-gradient(var(--c),var(--c)) 0/var(--v) 100% no-repeat #ead9c4}
+dl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:7px 12px;margin:0;text-align:left;font-size:15px;line-height:1.25}dl.wide{grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr)}dt{font:400 15px/1.2 "Titan One",sans-serif;display:flex;gap:7px}dt:not(.plain)::before{content:"";flex:none;width:12px;height:12px;margin-top:2px;border-radius:4px;background:var(--c);border:2px solid var(--ink)}dd{margin:0}
+.code{font:400 62px/1 "Titan One",sans-serif;color:var(--ginger);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;white-space:nowrap}
+@media (orientation:portrait){#menu{align-items:flex-end;justify-content:center;padding-inline:14px}.card{max-height:66%;border-radius:26px;padding:18px 16px 18px;gap:10px}.scr-home .card{max-height:none}.scr-pause .card,.scr-res .card,.scr-how .card,.scr-lobby .card{max-height:78%}.scr-setup .card{max-height:62%}.card h2{font-size:27px}}
+@media (orientation:landscape) and (max-height:480px){.card{gap:8px;padding:14px 16px;width:min(410px,54vw)}.card .logo{font-size:54px;-webkit-text-stroke-width:10px}.btn{min-height:42px;font-size:17px}.btn.main{min-height:48px;font-size:20px}.scr-home .card{gap:5px;overflow-y:auto}}
+.hud{display:none}.play .hud{display:block}.vr .hud,.vr #menu{display:none!important}
+#hud{position:fixed;left:0;right:0;top:max(10px,env(safe-area-inset-top));padding:0 62px 0 10px;pointer-events:none}.play #hud{display:flex;gap:8px;justify-content:center}
+.pl{flex:0 1 200px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 8px;padding:5px 10px 8px;background:rgba(42,20,48,.88);border:3px solid var(--c);border-radius:16px;color:var(--paper)}.pl b{grid-column:1/-1;font:400 14px/1.2 "Titan One",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl strong{font:400 31px/1 "Titan One",sans-serif;font-variant-numeric:tabular-nums}.lives{display:flex;gap:3px;justify-content:flex-end;flex-wrap:wrap}.lives u{width:11px;height:11px;border-radius:50%;background:#ffd98a}.mtr{grid-column:1/-1;height:7px;margin-top:5px;border-radius:4px;background:linear-gradient(var(--c),var(--c)) 0/var(--v,0) 100% no-repeat rgba(255,255,255,.2)}.mtr.full{background-image:linear-gradient(#ffe27a,#ffe27a)}.pl.out{opacity:.5}
+@media (max-width:560px){.pl{padding:4px 7px 6px;border-radius:13px}.pl b{font-size:12px}.pl strong{font-size:21px}.lives u{width:8px;height:8px}#hud{padding-left:8px;gap:5px!important}}
+#boss{position:fixed;left:50%;top:104px;width:min(460px,82vw);transform:translateX(-50%);color:var(--paper);font:400 17px/1.2 "Titan One",sans-serif;text-align:center;text-shadow:0 2px 0 var(--ink),0 0 6px var(--ink);pointer-events:none}.play #boss[hidden]{display:none}#boss i{display:block;height:18px;margin-top:4px;border:3px solid var(--ink);border-radius:10px;background:linear-gradient(#f0394e,#f0394e) 0/var(--v,100%) 100% no-repeat #5a2a3a}
+#pauseB{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:46px;height:46px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);padding:0}#pauseB::before{content:"";display:block;width:14px;height:16px;margin:auto;border:solid var(--ink);border-width:0 5px}
+#pad,#stick{display:none}.play.touch #pad{display:block}.play.touch #stick{display:block}.menu #pad,.menu #stick,.vr #pad{display:none!important}
+#pad button{position:fixed;border:3px solid var(--ink);border-radius:50%;box-shadow:0 5px 0 var(--ink);font:400 14px/1 "Titan One",sans-serif;padding:4px;touch-action:none;background:var(--paper);right:calc(var(--r) + env(safe-area-inset-right));bottom:calc(var(--b) + env(safe-area-inset-bottom));width:var(--s);height:var(--s)}#pad button.dn{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+#bA{--s:98px;--r:20px;--b:34px;background:var(--ginger)!important;font-size:21px!important}#bJ{--s:76px;--r:128px;--b:22px;background:#8fdc6a!important;font-size:17px!important}#bG{--s:62px;--r:216px;--b:20px;background:#d9a868!important}
+#bB,#bC{--s:76px;font-size:12.5px!important;overflow:hidden}#bB{--r:112px;--b:112px}#bC{--r:22px;--b:148px}#bB span,#bC span{position:relative;z-index:1}#bB::before,#bC::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,transparent calc(100% - var(--cd,0%)),rgba(42,20,48,.35) 0)}#bU{--s:70px;--r:200px;--b:104px;background:#ffe27a!important;font-size:15px!important}
+#stick{position:fixed;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;background:rgba(255,246,224,.22);border:3px solid rgba(255,246,224,.75);opacity:0;pointer-events:none}#stick.on{opacity:1}#knob{position:absolute;inset:32px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Cat Fight arena"></canvas>
+<div class="hud" id="hud"></div>
+<div class="hud" id="boss" hidden>Baron von Vacuum<i></i></div>
+<button class="hud" id="pauseB" type="button" aria-label="Pause"></button>
+<div id="stick"><div id="knob"></div></div>
+<div id="pad"><button id="bA" type="button">Swipe</button><button id="bJ" type="button">Jump</button><button id="bB" type="button"><span>One</span></button><button id="bC" type="button"><span>Two</span></button><button id="bG" type="button">Box</button><button id="bU" type="button" hidden>Ulti</button></div>
+<div id="menu" hidden></div>
+<div id="load">Waking the cats…</div>
+<script type="importmap">{"imports":{"three":"./js/lib/three.module.min.js","three/addons/":"./js/lib/addons/"}}</script>
+<script src="js/lib/trystero.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
